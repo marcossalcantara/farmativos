@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmativos – Farmácia de Manipulação</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brown-dark: #3b2314;
+    --brown-mid: #5c3320;
+    --brown-main: #7a4a2c;
+    --brown-light: #a86840;
+    --brown-muted: #c49a78;
+    --green-main: #8db87a;
+    --green-light: #c5ddb5;
+    --green-pale: #e8f3e0;
+    --bg: #faf8f5;
+    --card-bg: #ffffff;
+    --text-main: #2d1a0e;
+    --text-sub: #7a6050;
+    --border: rgba(90, 50, 20, 0.10);
+    --shadow: 0 2px 18px rgba(60, 30, 10, 0.07);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 0 3rem;
+  }
+
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(141,184,122,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(122,74,44,0.05) 0%, transparent 60%);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo-wrap {
+    margin-top: 3rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo-img {
+    width: 260px;
+    max-width: 82vw;
+    height: auto;
+    display: block;
+  }
+
+  .tagline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brown-muted);
+    margin-top: 0.6rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brown-muted), transparent);
+    margin: 0 auto 2rem;
+    opacity: 0.5;
+  }
+
+  .section-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brown-muted);
+    margin-bottom: 0.85rem;
+    align-self: center;
+  }
+
+  .links-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .link-card:hover,
+  .link-card:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(60, 30, 10, 0.12);
+    border-color: rgba(141,184,122,0.4);
+    outline: none;
+  }
+
+  .link-card:active {
+    transform: translateY(0px);
+    box-shadow: var(--shadow);
+  }
+
+  .link-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .link-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .link-city {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+
+  .link-sub {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  .link-arrow {
+    flex-shrink: 0;
+    opacity: 0.3;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .link-card:hover .link-arrow {
+    opacity: 0.7;
+    transform: translateX(3px);
+  }
+
+  .footer {
+    margin-top: 1rem;
+    font-size: 11px;
+    color: var(--brown-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.08em;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-wrap  { animation: fadeUp 0.5s ease both; }
+  .tagline    { animation: fadeUp 0.5s 0.1s ease both; }
+  .divider    { animation: fadeUp 0.4s 0.18s ease both; }
+  .section-label { animation: fadeUp 0.4s 0.22s ease both; }
+  .link-card:nth-child(1) { animation: fadeUp 0.45s 0.28s ease both; }
+  .link-card:nth-child(2) { animation: fadeUp 0.45s 0.36s ease both; }
+  .link-card:nth-child(3) { animation: fadeUp 0.45s 0.44s ease both; }
+  .footer { animation: fadeUp 0.4s 0.55s ease both; }
+</style>
+</head>
+<body>
+
+<div class="bg-pattern" aria-hidden="true"></div>
+
+<div class="container">
+
+  <div class="logo-wrap">
+    <img
+      class="logo-img"
+      src="./assets/LOGO-SIMBOLO-ASIDE.png"
+      alt="Farmativos – Farmácia de Manipulação"
+    />
+  </div>
+
+  <p class="tagline">Atendimento via WhatsApp</p>
+
+  <div class="divider"></div>
+
+  <p class="section-label">Escolha sua unidade</p>
+
+  <div class="links-group">
+
+    <a
+      class="link-card"
+      href="https://wa.me/5584996675858"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp Currais Novos"
+    >
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#8db87a"/>
+            <path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.046 21.5l4.438-1.376A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.333-1.283l-.31-.19-3.21.997.965-3.103-.2-.318A7.945 7.945 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" fill="#7a4a2c" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-city">Currais Novos | Matriz</div>
+          <div class="link-sub">WhatsApp</div>
+        </div>
+      </div>
+      <svg class="link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="#7a4a2c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <a
+      class="link-card"
+      href="https://wa.me/5584996675857"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp Caicó"
+    >
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#8db87a"/>
+            <path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.046 21.5l4.438-1.376A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.333-1.283l-.31-.19-3.21.997.965-3.103-.2-.318A7.945 7.945 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" fill="#7a4a2c" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-city">Caicó</div>
+          <div class="link-sub">WhatsApp</div>
+        </div>
+      </div>
+      <svg class="link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="#7a4a2c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <a
+      class="link-card"
+      href="https://wa.me/5584996888866"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp Santa Cruz"
+    >
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#8db87a"/>
+            <path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.046 21.5l4.438-1.376A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.333-1.283l-.31-.19-3.21.997.965-3.103-.2-.318A7.945 7.945 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" fill="#7a4a2c" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-city">Santa Cruz</div>
+          <div class="link-sub">WhatsApp</div>
+        </div>
+      </div>
+      <svg class="link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="#7a4a2c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <p class="footer">© 2025 Farmativos · Farmácia de Manipulação</p>
+
+</div>
+</body>
+</html>
